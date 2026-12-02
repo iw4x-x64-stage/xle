@@ -7,6 +7,9 @@ using namespace std;
 
 namespace xle
 {
+  using std::ranges::equal;
+  using std::ranges::sort;
+
   const char*
   to_string (relationship_view v) noexcept
   {
@@ -30,7 +33,7 @@ namespace xle
       return c >= 'A' && c <= 'Z' ? static_cast<char> (c - 'A' + 'a') : c;
     };
 
-    return ranges::equal (x, y, [&lower] (char a, char b)
+    return equal (x, y, [&lower] (char a, char b)
     {
       return lower (a) == lower (b);
     });
@@ -104,7 +107,7 @@ namespace xle
       ps.push_back (p);
     }
 
-    ranges::sort (ps, [] (const person& x, const person& y)
+    sort (ps, [] (const person& x, const person& y)
     {
       return x.added != y.added ? x.added < y.added : x.user < y.user;
     });
@@ -113,11 +116,8 @@ namespace xle
     r.total = ps.size ();
 
     if (start < ps.size ())
-    {
-      auto b (ps.begin () + start);
-      auto e (b + min (count, ps.size () - start));
-      r.people.assign (b, e);
-    }
+      r.people.assign_range (
+        span (ps).subspan (start, min (count, ps.size () - start)));
 
     co_return r;
   }

@@ -3,7 +3,7 @@
 
 #include <libxle/social-server.hxx>
 
-#include <algorithm> // find_if()
+#include <algorithm> // ranges::find_if()
 
 #include <boost/asio/as_tuple.hpp>
 #include <boost/asio/co_spawn.hpp>
@@ -22,6 +22,8 @@ using namespace std;
 
 namespace xle
 {
+  using std::ranges::find_if;
+
   namespace asio = boost::asio;
   namespace beast = boost::beast;
   namespace http = beast::http;
@@ -95,7 +97,7 @@ namespace xle
   {
     // Find the service that serves the target.
     //
-    auto i (ranges::find_if (services_, [&t] (const service& s)
+    auto i (find_if (services_, [&t] (const service& s)
     {
       return s.match (t);
     }));
