@@ -43,10 +43,7 @@ namespace xle
   class store_error: public runtime_error
   {
   public:
-    template <formattable_argument... A>
-    explicit
-    store_error (std::format_string<A...> f, A&&... a)
-      : runtime_error (std::format (f, std::forward<A> (a)...)) {}
+    using formattable_exception::formattable_exception;
   };
 }
 

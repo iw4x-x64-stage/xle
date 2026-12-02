@@ -70,7 +70,7 @@ main ()
         return 1;
       }
     }
-    catch (const invalid_argument& e)
+    catch (const std::invalid_argument& e)
     {
       println ("invalid: {}", e.what ());
     }

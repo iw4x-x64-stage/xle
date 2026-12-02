@@ -81,7 +81,7 @@ main ()
       is >> k >> x >> t;
 
       if (is.fail ())
-        throw invalid_argument ("invalid line '" + l + "'");
+        throw xle::invalid_argument ("invalid line '{}'", l);
 
       if (k == "follow" || k == "favorite")
       {
@@ -126,7 +126,7 @@ main ()
       }));
 
       if (mi == ranges::end (methods))
-        throw invalid_argument ("unknown method '" + k + "'");
+        throw xle::invalid_argument ("unknown method '{}'", k);
 
       const request_target rt (t);
 
@@ -157,7 +157,7 @@ main ()
         println ("{} {}", r.status, r.error);
     }
   }
-  catch (const invalid_argument& e)
+  catch (const std::invalid_argument& e)
   {
     println (cerr, "error: {}", e.what ());
     return 1;

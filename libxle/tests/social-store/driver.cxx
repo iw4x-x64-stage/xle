@@ -207,7 +207,7 @@ try
     {
       string v;
       if (!(is >> v))
-        throw invalid_argument ("missing argument");
+        throw xle::invalid_argument ("missing argument");
       return v;
     };
 
@@ -226,7 +226,7 @@ try
       const string v (next ());
 
       if (v != "true" && v != "false")
-        throw invalid_argument ("invalid boolean '" + v + "'");
+        throw xle::invalid_argument ("invalid boolean '{}'", v);
 
       return v == "true";
     };
@@ -275,10 +275,10 @@ try
         print_person (x);
     }
     else
-      throw invalid_argument ("unknown command '" + c + "'");
+      throw xle::invalid_argument ("unknown command '{}'", c);
   }
 }
-catch (const invalid_argument& e)
+catch (const std::invalid_argument& e)
 {
   println (cerr, "error: {}", e.what ());
   return 1;

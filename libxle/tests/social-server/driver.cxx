@@ -93,10 +93,10 @@ main (int argc, char* argv[])
   auto verify = [] (string_view t, string_view a)
   {
     if (!t.starts_with ("user:"))
-      throw invalid_argument ("not a test token");
+      throw xle::invalid_argument ("not a test token");
 
     if (a != "https://social.xboxlive.com")
-      throw invalid_argument ("unexpected audience");
+      throw xle::invalid_argument ("unexpected audience");
 
     return caller {xuid {stoull (string (t.substr (5)))}, "user"};
   };

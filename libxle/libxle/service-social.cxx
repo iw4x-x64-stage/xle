@@ -71,7 +71,7 @@ namespace xle
       if (optional<const string&> s = t.parameter ("maxItems"))
         count = min<uint64_t> (parse_unsigned (*s, "maximum items"), count);
     }
-    catch (const invalid_argument& e)
+    catch (const std::invalid_argument& e)
     {
       co_return service_error (400, "{}", e.what ());
     }

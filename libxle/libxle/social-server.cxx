@@ -115,7 +115,7 @@ namespace xle
     {
       c = verify_ (token, s.audience ());
     }
-    catch (const invalid_argument& e)
+    catch (const std::invalid_argument& e)
     {
       LOG_WARNING (logger (),
                    "{}: warning: invalid platform token: {}",
@@ -226,7 +226,7 @@ namespace xle
         {
           t.emplace (rq.target ());
         }
-        catch (const invalid_argument& e)
+        catch (const std::invalid_argument& e)
         {
           LOG_WARNING (logger (), "{}: warning: {}", n, e.what ());
           r.status = 400;
