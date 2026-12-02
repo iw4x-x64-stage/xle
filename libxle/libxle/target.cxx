@@ -124,9 +124,9 @@ namespace xle
 
     // Note that from_chars() accepts neither the sign nor the spaces.
     //
-    auto [p, ec] (from_chars (b, e, r));
+    const from_chars_result c (from_chars (b, e, r));
 
-    if (s.empty () || ec != errc () || p != e)
+    if (s.empty () || !c || c.ptr != e)
       throw invalid_input ("invalid {} '{}'", what, s);
 
     return r;
